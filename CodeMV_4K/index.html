@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060a10">
+  <title>だから僕は音楽を辞めた · ヨルシカ · 4K 重绘</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="software.js" defer></script>
+  <script src="render.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+<main id="stage" class="cover" aria-label="所以我放弃了音乐">
+  <canvas width="3840" height="2160" aria-label="4K 三角网格动画"></canvas>
+  <audio src="music.m4a" preload="auto"></audio>
+  <header>
+    <p lang="ja">ヨルシカ</p>
+    <h1 lang="ja">だから僕は音楽を辞めた</h1>
+    <button id="begin" disabled>
+      <svg viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z" fill="currentColor"/></svg>
+      <span>绘制中…</span><time>04:06</time><b>4K</b>
+    </button>
+  </header>
+  <div id="split" role="slider" tabindex="0" aria-label="线框与成片分界线" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50" title="左右拖动对比画面" hidden>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m12 11-5 5 5 5m8-10 5 5-5 5"/></svg>
+  </div>
+  <div id="sideNames" hidden><span>第一版</span><span>4K 重绘</span></div>
+  <div id="detailsNav" role="group" aria-label="细节定位" hidden>
+    <button id="backSpot" title="上一处细节 ([)" aria-label="上一处细节"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+    <button id="showSpot" title="暂停并定位到 4 倍局部">看细节</button>
+    <button id="nextSpot" title="下一处细节 (])" aria-label="下一处细节"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+  </div>
+  <output id="stats" hidden aria-live="off"></output>
+  <output id="notice" hidden></output>
+  <div id="controls">
+    <div class="track">
+      <input id="seek" aria-label="播放进度" type="range" min="0" max="246.21" value="0" step="any">
+      <div id="markers"></div>
+      <time id="preview" hidden></time>
+    </div>
+    <div class="bar">
+      <div class="transport">
+        <button id="play" aria-label="播放" title="播放 (空格)">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path class="play" d="M5 3 21 12 5 21Z"/>
+            <path class="pause" d="M5 3H10V21H5Z M14 3H19V21H14Z"/>
+          </svg>
+        </button>
+        <button id="mute" aria-label="静音" title="静音 (M)">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/>
+            <path class="on" d="M16 9Q18.5 12 16 15 M19 6Q24 12 19 18"/>
+            <path class="off" d="M16 10 21 15 M21 10 16 15"/>
+          </svg>
+        </button>
+        <input id="volume" aria-label="音量" type="range" min="0" max="1" step="0.01" value="1">
+        <div class="timer"><time id="now">00:00</time> <span>/</span> <time id="length">04:06</time></div>
+      </div>
+      <button id="zoom" aria-label="放大画面" title="点击切换倍率 · 滚轮定点缩放 · 拖动画面平移 (Z)">
+        <svg viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.7"/><path d="M15.5 15.5 21 21 M7.5 10.3H13.1 M10.3 7.5V13.1"/></svg>
+        <span>1×</span>
+      </button>
+      <button id="chapters" aria-label="镜头" title="选择镜头 (C)" aria-expanded="false" aria-controls="list">
+        <svg viewBox="0 0 24 24"><path d="M3 6H4M8 6H21M3 12H4M8 12H21M3 18H4M8 18H21"/></svg>
+        <span>镜头</span>
+      </button>
+      <nav id="list" aria-label="选择镜头" hidden></nav>
+      <div id="modes" role="group" aria-label="渲染模式">
+        <button title="成片 (1)" aria-pressed="true">成片</button>
+        <button title="三角网格 (2)" aria-pressed="false">网格</button>
+        <button title="线框 (3)" aria-pressed="false">线框</button>
+        <button title="线框与成片分屏 (4)" aria-pressed="false">分屏</button>
+        <button title="第一版与 4K 重绘对照 (5)" aria-pressed="false">新旧对比</button>
+      </div>
+      <button id="full" title="全屏 (F)" aria-label="全屏">
+        <svg viewBox="0 0 24 24">
+          <path class="expand" d="M4 9V4H9 M15 4H20V9 M20 15V20H15 M9 20H4V15"/>
+          <path class="shrink" d="M4 9H9V4 M15 4V9H20 M20 15H15V20 M9 20V15H4"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div id="error" role="alert" hidden></div>
+</main>
+</body>
+</html>

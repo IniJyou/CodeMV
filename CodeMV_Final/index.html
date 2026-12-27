@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071522">
+  <title>だから僕は音楽を辞めた · ヨルシカ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="timeline.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.3Q6 2.4 7.8 3.4L21 11.2Q22.4 12 21 12.8L7.8 20.6Q6 21.6 6 19.7Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.2 9a8.5 8.5 0 1 1-.45 5M4 3v6h6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z" stroke-width="2"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z" stroke-width="2"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm12.5-.4a5 5 0 0 1 0 6.8M18.6 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 .5 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M3 5.5h17M3 12h10M3 18.5h7M18 9v8.5m0-8.5 3 1.5"/><ellipse cx="15.7" cy="18.3" rx="2.45" ry="1.92"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 10V9a3 3 0 0 1 3-3h13l-3-3m3 11v1a3 3 0 0 1-3 3H4l3 3m4-10 1.5-1V14"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="i-small" viewBox="0 0 24 24"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 1 0 10Z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<main id="theater" class="cover" aria-label="所以我放弃了音乐">
+  <div id="picture">
+    <video id="jp" preload="metadata" playsinline aria-label="4K 日语特效字幕版"></video>
+    <video id="clean" preload="none" playsinline aria-label="4K 无字幕版" aria-hidden="true"></video>
+    <div id="veil"></div>
+    <div id="sleeve">
+      <div class="mast">
+        <p lang="ja">ヨルシカ</p>
+        <h1 lang="ja">だから僕は音楽を辞めた</h1>
+        <button id="begin" aria-label="播放 MV" title="播放 MV"><svg><use href="#i-play"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <header class="hud">
+    <div id="edition"><span>4K</span><i></i>24 FPS</div>
+    <div id="modes" role="group" aria-label="切换版本">
+      <button id="to-jp" aria-pressed="true" title="日语特效字幕版 · 1">日语特效</button>
+      <button id="to-clean" aria-pressed="false" title="无字幕稳定版 · 2">无字幕</button>
+    </div>
+    <button id="lines" class="round" aria-expanded="false" aria-controls="paper" title="日语歌词 · J"><svg><use href="#i-lyrics"/></svg>歌词</button>
+  </header>
+  <div class="hud tools" aria-label="播放控制">
+    <div id="scrub"><div id="sections"></div>
+      <input id="seek" type="range" step="0.001" min="0" max="246.21236" value="0" aria-label="播放进度">
+      <output id="peek" hidden>00:00</output>
+    </div>
+    <div class="transport">
+      <button id="toggle" class="solo" title="播放 · 空格" aria-label="播放"><svg><use href="#i-play"/></svg></button>
+      <button id="prev" class="solo" title="上一句 · [" aria-label="上一句"><svg><use href="#i-prev"/></svg></button>
+      <button id="next" class="solo" title="下一句 · ]" aria-label="下一句"><svg><use href="#i-next"/></svg></button>
+      <div class="audio">
+        <button id="mute" class="solo" title="静音 · M" aria-label="静音"><svg><use href="#i-volume"/></svg></button>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.72" aria-label="音量">
+      </div>
+      <div class="clock"><time id="clock">00:00</time><i>/</i><time id="length">04:06</time></div>
+      <div class="spacer"></div>
+      <button id="repeat" class="solo" aria-label="单句循环" title="单句循环 · L" aria-pressed="false"><svg><use href="#i-loop"/></svg></button>
+      <button id="dim" class="solo" aria-label="弱化原片闪白" title="弱化原片闪白 · B" aria-pressed="false"><svg><use href="#i-sun"/></svg></button>
+      <button id="speed" title="播放速度" aria-label="播放速度">1×</button>
+      <button id="full" class="solo" title="全屏 · F" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
+    </div>
+  </div>
+  <div id="status" role="status" hidden></div>
+  <div id="error" role="alert" hidden>
+    <strong>浏览器没能打开这支影片</strong>
+    <span>请用本机播放器打开同目录的 MP4，或检查影片文件是否完整。</span>
+    <div><a href="所以我放弃了音乐 - 4K 日语特效字幕版.mp4">日语特效版</a><a href="所以我放弃了音乐 - 4K 稳定版.mp4">无字幕版</a></div>
+  </div>
+  <div id="screen" hidden></div>
+  <aside id="paper" aria-label="日语歌词" hidden>
+    <div class="caption-head"><h2>歌词</h2><span>日本語</span>
+      <button class="solo" id="close" aria-label="收起歌词" title="收起歌词 · Esc"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="inscription"><p lang="ja">だから僕は音楽を辞めた</p><small>ヨルシカ</small></div>
+    <div id="list" aria-label="选择歌词跳转"></div>
+    <div class="paper-actions">
+      <button id="follow">回到当前句</button>
+      <button id="solo-loop" aria-pressed="false"><svg><use href="#i-loop"/></svg>单句循环</button>
+      <a download href="subs/日本語.srt" title="保存普通日语字幕">SRT ↓</a>
+    </div>
+  </aside>
+  <noscript>请启用 JavaScript，或直接打开同目录的 MP4 文件。</noscript>
+</main>
+</body>
+</html>

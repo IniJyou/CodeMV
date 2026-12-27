@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>去闪动态对照 · 所以我放弃了音乐</title>
+<link rel="stylesheet" href="compare.css">
+<body>
+<main>
+  <header>
+    <div><p class="eyebrow">所以我放弃了音乐　 /　4K 局部　·　24 fps</p><h1>画面稳定性对照</h1></div>
+    <div class="links"><a href="./去闪对照.png">对照图</a><a href="../index.html">回到影片 ↗</a></div>
+  </header>
+  <nav id="scenes" aria-label="取样镜头"></nav>
+  <section aria-label="同步对看">
+    <div class="bar">
+      <div class="modes" role="group" aria-label="查看方式">
+        <button aria-pressed="true" id="clip">同步画面</button>
+        <button aria-pressed="false" id="heat">亮度波动图</button>
+      </div>
+      <div class="readout">近静止区波动降幅 <strong id="drop">—</strong></div>
+    </div>
+    <div class="screens">
+      <figure>
+        <figcaption><span>上一版</span><small id="oldn"></small></figcaption>
+        <div class="mat"><canvas aria-label="上一版画面"></canvas></div>
+      </figure>
+      <figure>
+        <figcaption><span>稳定版</span><small id="newn"></small></figcaption>
+        <div class="mat"><canvas aria-label="稳定版画面"></canvas></div>
+      </figure>
+    </div>
+    <p role="status" id="status">正在载入本地取样…</p>
+    <div class="transport">
+      <button id="play">播放</button>
+      <button id="rate" title="切换速度">1×</button>
+      <input type="range" aria-label="按帧定位" id="seek" min="0" step="1" value="0" max="35">
+      <output id="time">00:00.00</output>
+      <button id="zoom" aria-pressed="false">放大 2×</button>
+    </div>
+    <div class="under">
+      <p id="tip"></p>
+      <div id="scale" hidden>暗　<i></i>　亮</div>
+    </div>
+  </section>
+  <footer>
+    <p>同步循环同一段原尺寸裁切，直接读取两版成片的像素。空格播放或暂停，左右键逐帧，放大后在任一侧移动指针调整中心。</p>
+    <p>波动值取近静止处连续三帧亮度残差的均方根。波动图按整个取样区间计算，越亮表示闪动越强，灰色位置未计入。数值仅适用于所选区域。</p>
+  </footer>
+</main>
+<script src="samples/samples.js"></script>
+<script src="compare.js"></script>
+</body>
+</html>
